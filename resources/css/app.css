@@ -1,0 +1,42 @@
+/* resources/css/app.css */
+/* Sebagian besar styling sudah inline di Blade templates.
+   File ini untuk custom global override jika diperlukan. */
+
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F1F5F9; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 100px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* Print styles */
+@media print {
+    .sidebar, .topbar, .btn, form { display: none !important; }
+    .main-content { margin-left: 0 !important; }
+    .card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+    body { background: white !important; }
+}
+
+/* Loading skeleton animation */
+.skeleton-loader {
+    background: linear-gradient(90deg, #f0f4f8 25%, #e2e8f0 50%, #f0f4f8 75%);
+    background-size: 200% 100%;
+    animation: skeleton 1.5s infinite;
+    border-radius: 8px;
+}
+@keyframes skeleton {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Transition untuk semua elemen interaktif */
+a, button, input, select, textarea { transition: all 0.15s ease; }
+
+/* Focus visible untuk aksesibilitas */
+:focus-visible {
+    outline: 2px solid #3B82F6;
+    outline-offset: 2px;
+}
